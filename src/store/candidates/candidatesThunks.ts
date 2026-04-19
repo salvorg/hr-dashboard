@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { CandidateService } from '@/services/api';
-import { Candidate } from '@/types/candidate.ts';
+import {Candidate, CandidateStatus} from '@/types/candidate.ts';
 
 export const fetchCandidates = createAsyncThunk<
     Candidate[],
@@ -26,6 +26,26 @@ export const fetchCandidateById = createAsyncThunk(
             return data;
         } catch {
             return rejectWithValue('Ошибка при загрузке данных');
+        }
+    }
+);
+
+export const updateCandidateStatus = createAsyncThunk<
+    { id: string; status: CandidateStatus },
+    { id: string; status: CandidateStatus; prevStatus: CandidateStatus }, // Добавляем prevStatus в аргументы
+    { rejectValue: { id: string; prevStatus: CandidateStatus } }
+>(
+    'candidates/updateStatus',
+    async ({ id, status, prevStatus }, { rejectWithValue }) => {
+        try {
+            await CandidateService.updateStatus();
+            return { id, status };
+        } catch {
+            console.log('API Error. Rollback to:', prevStatus);
+            return rejectWithValue({
+                id,
+                prevStatus: prevStatus,
+            });
         }
     }
 );

@@ -1,6 +1,6 @@
-import { Candidate, CandidateStatus } from '@/types/candidate';
+import { Candidate } from '@/types/candidate';
 import { cn } from '@/utils/cn';
-import { CANDIDATE_STATUSES } from "@/constants/statuses.ts";
+import {StatusSelect} from "@/components/UI/StatusSelect.tsx";
 
 const VERDICT_STYLES = {
     'verdict-green': 'bg-emerald-100 text-emerald-700 border-emerald-200',
@@ -10,10 +10,6 @@ const VERDICT_STYLES = {
 } as const;
 
 export const DetailHeader = ({ candidate }: { candidate: Candidate }) => {
-    const statusConfig =
-        CANDIDATE_STATUSES[candidate.status as CandidateStatus] ||
-        CANDIDATE_STATUSES.new;
-
     return (
         <section className="bg-white border border-slate-200 rounded-lg">
             <div className="px-6 py-5 border-b border-slate-200">
@@ -33,24 +29,12 @@ export const DetailHeader = ({ candidate }: { candidate: Candidate }) => {
                             </span>
                         </div>
                     </div>
-
                     <div className="flex items-center gap-2 shrink-0">
-                        <div
-                            className={cn(
-                                "flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs",
-                                statusConfig.bg,
-                                statusConfig.border
-                            )}
-                        >
-                            <div
-                                className={cn(
-                                    "w-2 h-2 rounded-full",
-                                    statusConfig.color
-                                )}
+                        <div className="flex items-center gap-3">
+                            <StatusSelect
+                                id={candidate.id}
+                                status={candidate.status}
                             />
-                            <span className={statusConfig.text}>
-                                {statusConfig.label}
-                            </span>
                         </div>
                         <div
                             className={cn(

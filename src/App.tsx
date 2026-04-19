@@ -2,6 +2,7 @@ import {BrowserRouter as Router} from 'react-router-dom';
 import {Provider} from "react-redux";
 import {store} from "@/store";
 import {AppRoutes} from './routes';
+import {Toaster} from "sonner";
 
 function App() {
     return (
@@ -11,6 +12,7 @@ function App() {
                     <AppRoutes/>
                 </div>
             </Router>
+            <Toaster position="top-center" richColors />
         </Provider>
     );
 }

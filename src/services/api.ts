@@ -6,11 +6,9 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const CandidateService = {
     async getAll(isLarge: boolean): Promise<Candidate[]> {
         await delay(800);
-
-        if (Math.random() < 0.05) {
+        if (Math.random() < 0.25) {
             throw new Error('Internal Server Error');
         }
-
         return getInitialData(isLarge);
     },
 
@@ -19,9 +17,11 @@ export const CandidateService = {
         return getAllMockEntities().find((c) => c.id === id);
     },
 
-    async updateStatus(id: string, status: string): Promise<{ success: boolean }> {
-        await delay(600);
-        console.log(`[API Mock]: Status updated for ${id} to ${status}`);
+    async updateStatus(): Promise<{ success: boolean }> {
+        await delay(800);
+        if (Math.random() < 0.25) {
+            throw new Error('Internal Server Error');
+        }
         return { success: true };
     }
 };
