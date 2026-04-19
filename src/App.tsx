@@ -1,13 +1,17 @@
 import {BrowserRouter as Router} from 'react-router-dom';
+import {Provider} from "react-redux";
+import {store} from "@/store";
 import {AppRoutes} from './routes';
 
 function App() {
     return (
-        <Router>
-            <div className="min-h-screen bg-gray-50">
-                <AppRoutes/>
-            </div>
-        </Router>
+        <Provider store={store}>
+            <Router>
+                <div className="min-h-screen bg-gray-50">
+                    <AppRoutes/>
+                </div>
+            </Router>
+        </Provider>
     );
 }
 
