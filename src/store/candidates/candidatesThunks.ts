@@ -11,9 +11,21 @@ export const fetchCandidates = createAsyncThunk<
     async (isLarge, { rejectWithValue }) => {
         try {
             return await CandidateService.getAll(isLarge);
-        } catch (error) {
-            console.error(error);
+        } catch {
             return rejectWithValue('Не удалось загрузить список кандидатов');
+        }
+    }
+);
+
+export const fetchCandidateById = createAsyncThunk(
+    'candidates/fetchById',
+    async (id: string, { rejectWithValue }) => {
+        try {
+            const data = await CandidateService.getById(id);
+            if (!data) return rejectWithValue('Кандидат не найден');
+            return data;
+        } catch {
+            return rejectWithValue('Ошибка при загрузке данных');
         }
     }
 );

@@ -3,6 +3,7 @@ import {createSelector} from "@reduxjs/toolkit";
 import {selectPage, selectSearch, selectVerdict} from "@/store/filters/filtersSelectors.ts";
 
 export const selectAllCandidates = (state: RootState) => state.candidates.items;
+export const selectCurrentCandidate = (state: RootState) => state.candidates.currentCandidate;
 export const selectIsCandidatesLoading = (state: RootState) => state.candidates.isLoading;
 export const selectCandidatesError = (state: RootState) => state.candidates.error;
 

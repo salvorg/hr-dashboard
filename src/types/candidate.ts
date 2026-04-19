@@ -1,4 +1,6 @@
-export type CandidateStatus = 'new' | 'review' | 'invited' | 'rejected';
+import {CANDIDATE_STATUSES} from "@/constants/statuses.ts";
+
+export type CandidateStatus = keyof typeof CANDIDATE_STATUSES;
 export type VerdictType = 'ПОДХОДИТ' | 'ЧАСТИЧНО' | 'НЕ СООТВЕТСТВУЕТ';
 export type VerdictColor = 'verdict-green' | 'verdict-orange' | 'verdict-red';
 

@@ -1,15 +1,17 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Candidate, CandidateStatus } from '@/types/candidate.ts';
-import {fetchCandidates} from "@/store/candidates/candidatesThunks.ts";
+import {fetchCandidateById, fetchCandidates} from "@/store/candidates/candidatesThunks.ts";
 
 interface CandidatesState {
     items: Candidate[];
+    currentCandidate: Candidate | null;
     isLoading: boolean;
     error: string | null;
 }
 
 const initialState: CandidatesState = {
     items: [],
+    currentCandidate: null,
     isLoading: false,
     error: null,
 };
@@ -41,6 +43,20 @@ const candidatesSlice = createSlice({
             .addCase(fetchCandidates.rejected, (state, action) => {
                 state.isLoading = false;
                 state.error = action.payload ?? 'Произошла ошибка';
+            });
+
+        builder
+            .addCase(fetchCandidateById.pending, (state) => {
+                state.isLoading = true;
+                state.currentCandidate = null;
+            })
+            .addCase(fetchCandidateById.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.currentCandidate = action.payload;
+            })
+            .addCase(fetchCandidateById.rejected, (state, action) => {
+                state.isLoading = false;
+                state.error = action.payload as string;
             });
     },
 });
