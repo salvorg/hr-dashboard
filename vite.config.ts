@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import process from 'node:process';
@@ -24,6 +25,7 @@ export default defineConfig(({ mode }) => {
             coverage: {
                 provider: 'v8',
                 reporter: ['text', 'json', 'html'],
+                exclude: ['src/utils/mokData/**', '**/node_modules/**', 'src/main.tsx'],
             },
         },
     }
