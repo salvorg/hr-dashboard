@@ -13,7 +13,7 @@ export default function CandidatesPage() {
     useFilterSync();
 
     useEffect(() => {
-        dispatch(fetchCandidates(false));
+        dispatch(fetchCandidates(true));
     }, [dispatch]);
 
     const error = useAppSelector(selectCandidatesError);
