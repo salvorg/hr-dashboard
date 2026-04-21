@@ -5,6 +5,7 @@ interface FiltersState {
     verdict: VerdictType | 'ALL';
     sortBy: 'name' | 'experience' | 'date';
     page: number;
+    isVirtualMode: boolean;
 }
 
 const initialState: FiltersState = {
@@ -12,6 +13,7 @@ const initialState: FiltersState = {
     verdict: 'ALL',
     sortBy: 'name',
     page: 1,
+    isVirtualMode: false,
 };
 
 const filtersSlice = createSlice({
@@ -29,8 +31,12 @@ const filtersSlice = createSlice({
         setPage: (state, action: PayloadAction<number>) => {
             state.page = action.payload;
         },
+        toggleVirtualMode: (state) => {
+            state.isVirtualMode = !state.isVirtualMode;
+            state.page = 1;
+        },
     },
 });
 
-export const { setSearch, setVerdict, setPage } = filtersSlice.actions;
+export const { setSearch, setVerdict, setPage, toggleVirtualMode } = filtersSlice.actions;
 export const filtersReducer = filtersSlice.reducer;

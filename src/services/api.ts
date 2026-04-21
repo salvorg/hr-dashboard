@@ -6,7 +6,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const CandidateService = {
     async getAll(isLarge: boolean): Promise<Candidate[]> {
         await delay(800);
-        if (Math.random() < 0.25) {
+        if (Math.random() < 0.05) {
             throw new Error('Internal Server Error');
         }
         return getInitialData(isLarge);
@@ -19,7 +19,7 @@ export const CandidateService = {
 
     async updateStatus(): Promise<{ success: boolean }> {
         await delay(800);
-        if (Math.random() < 0.25) {
+        if (Math.random() < 0.05) {
             throw new Error('Internal Server Error');
         }
         return { success: true };
